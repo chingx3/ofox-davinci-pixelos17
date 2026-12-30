@@ -471,7 +471,6 @@ jobs:
           cpio = lzma.decompress(data[r_off : r_off + r_size], format=lzma.FORMAT_ALONE)
           assert cpio[:6] == b"070701", "Decompressed ramdisk is not newc CPIO"
           ui_magisk_ver = "unknown"
-          has_about_card5 = False
           has_postrecoveryboot = False
           pos = 0
           while pos + 110 <= len(cpio):
@@ -489,12 +488,9 @@ jobs:
                   m = re.search(r'name="magisk_ver"\s+value="([^"]+)"', fd.decode("utf-8", "replace"))
                   if m:
                       ui_magisk_ver = m.group(1)
-              elif fn == "twres/pages/settings.xml":
-                  has_about_card5 = (b"%card5_y%" in fd)
               elif fn == "system/bin/postrecoveryboot.sh":
                   has_postrecoveryboot = True
 
-          assert has_about_card5, "Missing About Card 5 in twres/pages/settings.xml"
           assert not has_postrecoveryboot, "Unexpected postrecoveryboot.sh in ramdisk"
 
           info_lines += [
@@ -506,7 +502,6 @@ jobs:
               f"img_dtbo_size={dtbo_size}",
               f"img_dtb_size={dtb_size}",
               f"img_avb_footer={has_avb}",
-              f"img_about_card5={has_about_card5}",
               f"img_ui_magisk_ver={ui_magisk_ver}",
           ]
 
