@@ -181,6 +181,9 @@ BOARD_RECOVERY_IMAGE_PREPARE += mkdir -p $(TARGET_RECOVERY_ROOT_OUT)/system/lib6
 # Android 16 logd requires the "logd" control socket or it aborts on startup (task_profiles.json is in recovery/root)
 BOARD_RECOVERY_IMAGE_PREPARE += grep -q "socket logd stream" $(TARGET_RECOVERY_ROOT_OUT)/init.recovery.logd.rc || sed -i "s|^    socket logdr seqpacket|    socket logd stream 0666 logd logd\n    socket logdr seqpacket|" $(TARGET_RECOVERY_ROOT_OUT)/init.recovery.logd.rc;
 
+# Add PixelOS 17 custom build card (Card 5) to OrangeFox About page while keeping upstream maintainer card intact
+BOARD_RECOVERY_IMAGE_PREPARE += python3 $(DEVICE_PATH)/patch-about-card.py $(TARGET_RECOVERY_ROOT_OUT);
+
 # Remove metadata-encrypted dm-default-key device (/dev/block/mapper/userdata) before formatting /data;
 # otherwise make_f2fs fails with "Error: In use by the system!" while sda32 is held by dm
 OF_USE_DMCTL := 1

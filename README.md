@@ -9,6 +9,7 @@ Device tree for building OrangeFox Recovery **R12.0** (`fox_16.0`) tailored for 
 - **Display Pixel Format**: Set `TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888` in `BoardConfig.mk` to match PixelOS 17 (`ro.minui.pixel_format=RGBX_8888`).
 - **Language & Magisk Addon**: Set default language to `en`, and the GitHub Actions workflow automatically bundles the latest official `topjohnwu/Magisk` release via `FOX_USE_SPECIFIC_MAGISK_ZIP` (updating both `Magisk.zip` and the menu version label).
 - **Decryption & Format Data**: Uses Keymaster 4.1 (`wrappedkey_v0`, FBE v2, metadata encryption), `OF_USE_DMCTL := 1`, and `OF_USE_LZMA_COMPRESSION := 1`.
+- **About Screen Build Card**: Added `patch-about-card.py` (invoked via `BOARD_RECOVERY_IMAGE_PREPARE` in `BoardConfig.mk` with XML validation) to add Card 5 (`ischingx3` / `Build for PixelOS 17` / `with Gemini 4`) on the OrangeFox About screen and move the `More` button to the bottom card while preserving the upstream `minatok20` maintainer card.
 
 ## Push to GitHub and Build via GitHub Actions
 
